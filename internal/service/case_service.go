@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -212,6 +213,8 @@ func (s *ItemService) Cancel(ctx context.Context, id, reason, actor string) (*do
 	if err := domain.ValidateCancellation(reason, actor); err != nil {
 		return nil, err
 	}
+	reason = strings.TrimSpace(reason)
+	actor = strings.TrimSpace(actor)
 	item, err := s.store.GetItem(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("get item: %w", err)
