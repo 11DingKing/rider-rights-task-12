@@ -209,6 +209,9 @@ func (s *ItemService) Resubmit(ctx context.Context, id, actor string) (*domain.R
 }
 
 func (s *ItemService) Cancel(ctx context.Context, id, reason, actor string) (*domain.RightsCase, error) {
+	if err := domain.ValidateCancellation(reason, actor); err != nil {
+		return nil, err
+	}
 	item, err := s.store.GetItem(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("get item: %w", err)
